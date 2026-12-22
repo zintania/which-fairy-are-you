@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9e8f8">
+<title>Which Fairy Are You? ✨</title>
+<style>
+:root{--ink:#403b58;--muted:#77718d;--paper:#fffdfd;--lav:#e9e8f8;--pink:#f8e2ed;--line:#e9e4f0;--accent:#8b78bd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(circle at 12% 8%,#fff 0 2px,transparent 3px),radial-gradient(circle at 88% 18%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#e7f1ed,#f5e9f2 48%,#e9e8f8);background-size:120px 120px,170px 170px,auto}
+button{font:inherit}
+.wrap{width:min(760px,calc(100% - 28px));margin:24px auto 48px}
+.shell{background:rgba(255,253,253,.94);border:1px solid #fff;border-radius:28px;padding:clamp(20px,5vw,42px);box-shadow:0 18px 60px #65547b20}
+.eyebrow{font:700 11px/1.4 system-ui,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#9284ad;text-align:center}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(34px,8vw,56px);line-height:1.02;text-align:center;margin:14px 0 12px;color:#51466e}
+.subtitle{text-align:center;color:var(--muted);font:14px/1.7 system-ui,sans-serif;max-width:520px;margin:0 auto 24px}
+.moon{font-size:46px;text-align:center;margin:4px 0 10px}
+.rule{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0}
+.pill{font:12px system-ui,sans-serif;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#fff}
+.primary,.secondary{border:0;border-radius:15px;padding:14px 20px;cursor:pointer;transition:.2s;font:700 14px system-ui,sans-serif}
+.primary{background:#8070aa;color:white;box-shadow:0 7px 18px #8070aa35}
+.primary:hover{transform:translateY(-2px);background:#6f6098}
+.secondary{background:#f2eff8;color:#625779}
+.center{text-align:center}
+.note{font:12px/1.6 system-ui,sans-serif;color:var(--muted);text-align:center}
+.hidden{display:none!important}
+.progressline{height:7px;background:#eeeaf4;border-radius:99px;overflow:hidden;margin:12px 0 22px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#9b8ac6,#d9a8c5);transition:width .25s}
+.topline{display:flex;justify-content:space-between;align-items:center;font:12px system-ui,sans-serif;color:var(--muted)}
+.question-number{font-weight:700;letter-spacing:1px;color:#9484b6}
+h2.question{font-size:clamp(23px,5vw,31px);line-height:1.25;margin:10px 0 22px}
+.answers{display:grid;gap:10px}
+.answer{width:100%;text-align:left;border:1px solid var(--line);background:white;border-radius:15px;padding:15px 16px;color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:flex-start;font:14px/1.5 system-ui,sans-serif;transition:.18s}
+.answer:hover{border-color:#b7a8d3;background:#fbf9ff;transform:translateY(-1px)}
+.letter{flex:0 0 28px;height:28px;border-radius:9px;background:#f0edf7;color:#786a9c;display:grid;place-items:center;font-weight:700}
+.answer.selected{border:2px solid #9b88bf;background:#f8f5fc;padding:14px 15px}
+.answer.selected .letter{background:#8b78bd;color:white}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.nav button:disabled{opacity:.35;cursor:not-allowed}
+.result-head{text-align:center}
+.result-symbol{font-size:54px;margin:6px 0}
+.result-color{display:inline-block;border-radius:99px;padding:7px 13px;font:700 11px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.result-name{font-size:clamp(36px,8vw,50px);margin:12px 0 5px}
+.result-tag{font:italic 17px Georgia,serif;color:#817695}
+.result-desc{font:15px/1.8 system-ui,sans-serif;color:#625d72;margin:20px auto;max-width:570px;text-align:center}
+.traits{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0}
+.trait{background:#f4f0f7;border-radius:999px;padding:8px 12px;font:12px system-ui,sans-serif}
+.result-box{background:#faf8fc;border:1px solid var(--line);border-radius:20px;padding:20px;margin:18px 0}
+.result-box h3{font-size:19px;margin-bottom:8px}
+.result-box p{font:14px/1.7 system-ui,sans-serif;color:#6b6579;margin:0}
+.shareline{font:13px/1.7 system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:20px}
+.footer{text-align:center;color:#877e98;font:11px/1.6 system-ui,sans-serif;margin:18px 10px}
+.name-input{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:14px;font:15px system-ui,sans-serif;color:var(--ink);background:#fff;margin:12px 0 18px;outline:none}
+.name-input:focus{border-color:#9b88bf;box-shadow:0 0 0 3px #9b88bf20}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="shell">
+<section id="intro">
+  <div class="moon">🧚🏻‍♀️ ✨</div>
+  <div class="eyebrow">A little journey to Pixie Hollow</div>
+  <h1>Which Fairy<br>Are You?</h1>
+  <p class="subtitle">Six fairies, six personalities, one beautiful friendship. Temukan peri yang paling menggambarkan dirimu melalui kuis kecil ini.</p>
+  <div class="rule"><span class="pill">12 pertanyaan</span><span class="pill">6 karakter peri</span><span class="pill">± 4 menit</span></div>
+  <div class="result-box">
+    <h3 class="center">Sebelum memulai ✨</h3>
+    <p class="center">Jawab sesuai dirimu yang sebenarnya, bukan jawaban yang terdengar paling bagus. Tidak ada hasil benar atau salah.</p>
+  </div>
+  <label for="player" style="font:700 13px system-ui,sans-serif">Nama panggilan (opsional)</label>
+  <input id="player" class="name-input" maxlength="24" placeholder="Tulis nama atau nickname kamu">
+  <div class="center"><button class="primary" id="start">Mulai perjalanan ✨</button></div>
+  <p class="note" style="margin-top:16px">Kuis ini merupakan proyek fan-made yang terinspirasi dari Disney Fairies.</p>
+</section>
+<section id="quiz" class="hidden">
+  <div class="topline"><span class="question-number" id="qcount">QUESTION 01 / 12</span><span id="percent">0%</span></div>
+  <div class="progressline"><div class="progress" id="bar"></div></div>
+  <h2 class="question" id="qtext"></h2>
+  <div class="answers" id="answers"></div>
+  <div class="nav"><button class="secondary" id="back">← Kembali</button><button class="primary" id="next" disabled>Selanjutnya →</button></div>
+</section>
+<section id="result" class="hidden">
+  <div class="result-head">
+    <div class="eyebrow">Your fairy identity</div>
+    <div class="result-symbol" id="symbol"></div>
+    <div class="result-color" id="color"></div>
+    <h2 class="result-name" id="rname"></h2>
+    <div class="result-tag" id="tag"></div>
+  </div>
+  <p class="result-desc" id="description"></p>
+  <div class="traits" id="traits"></div>
+  <div class="result-box"><h3>Your strengths</h3><p id="strength"></p></div>
+  <div class="result-box"><h3>Your little challenge</h3><p id="challenge"></p></div>
+  <div class="result-box"><h3>In friendship</h3><p id="friendship"></p></div>
+  <p class="shareline" id="sharetext"></p>
+  <div class="center" style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px">
+    <button class="primary" id="copy">Salin hasilku</button>
+    <button class="secondary" id="again">Ulangi kuis</button>
+  </div>
+</section>
+</main><div class="footer">Made with a little pixie dust ✨<br>Fan-made personality quiz — not an official Disney test.</div></div>
+<script>
+const letters=["A","B","C","D","E","F"];
+const questions=[
+["Ketika berada di dalam sebuah kelompok, kamu biasanya menjadi orang yang ...",["Penuh ide dan suka mencari cara agar semuanya berjalan lebih baik.","Menjadi pendengar dan berusaha membuat semua orang nyaman.","Memperhatikan detail dan membuat suasana lebih menyenangkan.","Membuat suasana ramai, ceria, dan penuh keseruan.","Memastikan semuanya teratur dan tidak ada yang tertinggal.","Mandiri, punya pendapat sendiri, dan tidak suka terlalu bergantung pada orang lain."]],
+["Ketika sedang menghadapi masalah, apa yang biasanya kamu lakukan?",["Mencari solusi sendiri dan mencoba berbagai cara.","Menenangkan diri terlebih dahulu dan mencoba memahami situasi.","Memikirkan bagaimana menyelesaikannya tanpa membuat keadaan semakin buruk.","Menghadapinya secara langsung meskipun belum tahu hasilnya.","Memikirkan semua kemungkinan sebelum mengambil keputusan.","Mengandalkan diri sendiri dan berusaha tidak menunjukkan kelemahan."]],
+["Apa yang paling sering orang lain katakan tentang dirimu?",["Kreatif, punya banyak ide, dan terkadang keras kepala.","Lembut, baik, dan enak diajak bercerita.","Anggun, feminin, dan suka hal-hal cantik.","Ceria, lucu, spontan, dan tidak bisa diam.","Teliti, bertanggung jawab, dan suka mengkhawatirkan sesuatu.","Tegas, mandiri, cuek, dan sedikit sulit ditebak."]],
+["Apa yang paling membuatmu kesal?",["Ketika ide atau usahamu tidak dihargai.","Ketika orang-orang di sekitarmu bertengkar atau saling menyakiti.","Ketika sesuatu terlihat berantakan dan tidak sesuai harapan.","Ketika kamu merasa terkekang dan tidak bebas melakukan sesuatu.","Ketika sesuatu tidak berjalan sesuai rencana.","Ketika orang lain meremehkan kemampuanmu."]],
+["Bagaimana caramu menunjukkan rasa sayang kepada sahabat?",["Membantu mereka mencari solusi dan melakukan sesuatu untuk mereka.","Mendengarkan cerita mereka dan selalu berusaha memahami.","Memberikan perhatian melalui hal-hal kecil dan membuat mereka merasa spesial.","Mengajak mereka bersenang-senang dan menciptakan kenangan bersama.","Mengingatkan mereka, memastikan keadaan mereka baik, dan membantu saat dibutuhkan.","Melindungi mereka dan membela mereka ketika ada yang menyakiti."]],
+["Ketika bertemu orang baru, kamu biasanya ...",["Penasaran dan ingin mengenal banyak hal tentang mereka.","Ramah, lembut, dan berusaha membuat mereka nyaman.","Memperhatikan cara mereka berbicara dan membawa diri.","Cepat akrab dan mudah memulai percakapan.","Mengamati dahulu sebelum benar-benar membuka diri.","Tidak langsung dekat, tetapi tetap bersikap percaya diri."]],
+["Apa kelemahan yang paling menggambarkan dirimu?",["Keras kepala dan terkadang terlalu ingin semuanya sesuai keinginanku.","Sulit mengatakan tidak dan terkadang terlalu memikirkan perasaan orang lain.","Terlalu memperhatikan kesempurnaan dan penampilan.","Impulsif dan terkadang bertindak tanpa berpikir panjang.","Overthinking dan terlalu khawatir terhadap banyak hal.","Sulit menunjukkan perasaan dan terkadang terlalu gengsi."]],
+["Jika sahabatmu sedang sedih, apa yang paling mungkin kamu lakukan?",["Mencari cara agar masalahnya bisa diselesaikan.","Mendengarkan semua ceritanya tanpa menghakimi.","Menghiburnya dengan perhatian kecil dan membuatnya merasa disayangi.","Mengajaknya keluar, bercanda, atau melakukan sesuatu yang menyenangkan.","Memastikan dia baik-baik saja dan membantu memikirkan langkah selanjutnya.","Membela dan melindunginya jika ada orang yang menyakitinya."]],
+["Dalam kehidupan, hal apa yang paling kamu hargai?",["Kebebasan untuk berkembang dan menjadi seseorang yang hebat.","Kedamaian, kasih sayang, dan hubungan yang tulus.","Keindahan, kenyamanan, dan kebahagiaan sederhana.","Petualangan, pengalaman baru, dan kebebasan.","Stabilitas, tanggung jawab, dan rasa aman.","Kemandirian, harga diri, dan menjadi diri sendiri."]],
+["Jika harus memilih satu kekuatan yang paling menggambarkan dirimu, apa yang kamu pilih?",["Creativity — mampu menciptakan sesuatu dari hal sederhana.","Empathy — mampu memahami perasaan orang lain.","Grace — memiliki kelembutan dan keanggunan.","Courage — berani menghadapi hal yang tidak diketahui.","Wisdom — berpikir matang dan penuh pertimbangan.","Independence — kuat dan mampu berdiri sendiri."]],
+["Bagaimana sikapmu ketika pendapatmu berbeda dengan teman-teman?",["Berusaha menjelaskan ideku sampai mereka memahami.","Mendengarkan pendapat mereka dan mencari jalan tengah.","Menyampaikan pendapat dengan tenang tanpa ingin memperkeruh keadaan.","Mengungkapkan pendapat secara spontan dan terbuka.","Mempertimbangkan semua sisi sebelum menentukan sikap.","Tetap mempertahankan pendirianku jika aku yakin benar."]],
+["Jika keenam sahabatmu diibaratkan sebuah dunia, kamu ingin dikenal sebagai ...",["Seseorang yang selalu membawa ide dan membuat perubahan.","Seseorang yang membuat semua orang merasa diterima.","Seseorang yang membawa keindahan dan kehangatan.","Seseorang yang membuat setiap kenangan terasa menyenangkan.","Seseorang yang selalu memastikan semuanya baik-baik saja.","Seseorang yang kuat, unik, dan tidak takut menjadi dirinya sendiri."]]
+];
+const fairies=[
+{name:"Tinker Bell",tag:"The Creative One",color:"Hijau · Creativity",hex:"#5e9b69",symbol:"🍃",traits:["Kreatif","Penuh ide","Berani mencoba","Bertekad kuat"],desc:"Kamu punya rasa ingin tahu besar dan suka mencari cara baru untuk membuat sesuatu menjadi lebih baik. Kamu punya semangat untuk berkembang dan ingin usaha serta kemampuanmu dihargai.",strength:"Kamu inovatif, penuh inisiatif, berani mencoba, dan tidak mudah menyerah saat menemukan tantangan.",challenge:"Kadang kamu bisa keras kepala, frustrasi saat rencana berubah, atau terlalu sibuk membuktikan diri. Ingat, kamu tidak perlu selalu menjadi sempurna untuk menjadi berharga.",friendship:"Kamu sering menjadi penggerak kelompok: orang yang punya ide, mencari jalan keluar, dan berusaha membantu sahabat saat ada masalah."},
+{name:"Silvermist",tag:"The Gentle Soul",color:"Biru · Serenity",hex:"#6c9fcb",symbol:"💧",traits:["Lembut","Empatik","Pendengar baik","Menenangkan"],desc:"Kamu punya cara yang lembut dalam menghadapi orang lain. Kamu cenderung peka terhadap suasana dan berusaha membuat orang di sekitarmu merasa diterima.",strength:"Kamu mudah memahami perasaan orang lain, ramah, fleksibel, dan bisa menjadi tempat bercerita yang nyaman.",challenge:"Kadang kamu menghindari konflik atau terlalu memikirkan perasaan orang lain sampai lupa menyampaikan kebutuhanmu sendiri.",friendship:"Kamu adalah tempat pulang untuk bercerita. Kehadiranmu membantu kelompok tetap hangat dan saling memahami."},
+{name:"Rosetta",tag:"The Elegant One",color:"Pink · Grace",hex:"#d78bab",symbol:"🌸",traits:["Anggun","Perhatian","Punya selera","Penyayang"],desc:"Kamu menghargai keindahan, kenyamanan, dan hal-hal kecil yang membuat hidup terasa istimewa. Kamu punya selera sendiri dan suka merawat sesuatu yang kamu sayangi.",strength:"Kamu perhatian, charming, peka terhadap detail, dan bisa membawa kehangatan serta sentuhan indah dalam kelompok.",challenge:"Kadang kamu terlalu berharap semuanya rapi atau sesuai standar. Belajar menerima bahwa hal yang berantakan pun bisa punya cerita indah.",friendship:"Kamu sering membuat momen sederhana terasa spesial melalui perhatian, ide, dan caramu menghargai kebersamaan."},
+{name:"Fawn",tag:"The Wild Heart",color:"Oranye · Courage",hex:"#df9852",symbol:"🦋",traits:["Ceria","Spontan","Berani","Penuh energi"],desc:"Kamu membawa energi hidup ke mana pun kamu pergi. Kamu suka pengalaman baru, tidak mudah menghakimi, dan punya keberanian untuk mendekati hal yang belum dikenal.",strength:"Kamu menyenangkan, berani, penuh kasih sayang, dan bisa membuat orang lain lebih berani mencoba hal baru.",challenge:"Kadang kamu bertindak terlalu cepat atau mengambil risiko tanpa memikirkan akibatnya. Beri dirimu jeda sejenak sebelum melangkah.",friendship:"Kamu pembawa tawa dan petualangan. Kamu juga bisa sangat protektif terhadap orang-orang yang kamu sayangi."},
+{name:"Iridessa",tag:"The Responsible Mind",color:"Kuning · Light",hex:"#d6b64d",symbol:"☀️",traits:["Teliti","Bijaksana","Teratur","Bertanggung jawab"],desc:"Kamu suka memahami situasi sebelum bertindak. Kamu memperhatikan detail, memikirkan konsekuensi, dan ingin orang-orang di sekitarmu berada dalam keadaan baik.",strength:"Kamu dapat diandalkan, teliti, penuh pertimbangan, dan sering melihat hal yang terlewat oleh orang lain.",challenge:"Kadang kamu terlalu banyak berpikir dan khawatir terhadap kemungkinan buruk. Tidak semua hal harus kamu kendalikan sendiri.",friendship:"Kamu sering menjadi pengingat dan penjaga keseimbangan kelompok, terutama saat teman-teman mulai bertindak terburu-buru."},
+{name:"Vidia",tag:"The Independent Spirit",color:"Ungu · Individuality",hex:"#9275bd",symbol:"🪻",traits:["Mandiri","Tegas","Percaya diri","Berprinsip"],desc:"Kamu punya pendirian kuat dan tidak takut menjadi diri sendiri. Kamu menghargai kemandirian, kejujuran, dan kemampuan untuk berdiri di atas kakimu sendiri.",strength:"Kamu percaya diri, berani menyampaikan pendapat, kompetitif, dan bisa membela orang yang kamu sayangi.",challenge:"Kadang kamu terlihat terlalu cuek, sinis, atau sulit menunjukkan perasaan. Membuka diri bukan berarti kehilangan kekuatan.",friendship:"Kamu mungkin bukan orang yang paling manis dalam menunjukkan kasih sayang, tetapi kamu bisa menjadi sahabat yang tegas dan protektif."}
+];
+let index=0, answers=Array(questions.length).fill(null), player="";
+const $=id=>document.getElementById(id);
+function show(id){["intro","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function render(){
+ const q=questions[index]; $("qcount").textContent=`QUESTION ${String(index+1).padStart(2,"0")} / 12`;
+ $("percent").textContent=`${Math.round(index/12*100)}%`; $("bar").style.width=`${index/12*100}%`;
+ $("qtext").textContent=q[0]; $("answers").innerHTML="";
+ q[1].forEach((a,i)=>{const b=document.createElement("button");b.className="answer"+(answers[index]===i?" selected":"");b.innerHTML=`<span class="letter">${letters[i]}</span><span>${a}</span>`;b.onclick=()=>{answers[index]=i;renderAnswers();};$("answers").appendChild(b)});
+ $("back").disabled=index===0; $("next").disabled=answers[index]===null; $("next").textContent=index===11?"Lihat hasilku ✨":"Selanjutnya →";
+}
+function renderAnswers(){[...$("answers").children].forEach((b,i)=>b.classList.toggle("selected",answers[index]===i));$("next").disabled=answers[index]===null}
+$("start").onclick=()=>{player=$("player").value.trim();show("quiz");render()};
+$("back").onclick=()=>{if(index>0){index--;render()}};
+$("next").onclick=()=>{if(answers[index]===null)return;if(index<11){index++;render()}else finish()};
+function finish(){
+ const scores=[0,0,0,0,0,0];answers.forEach(a=>scores[a]++);
+ const max=Math.max(...scores), winners=scores.map((s,i)=>s===max?i:-1).filter(i=>i>=0);
+ // Deterministic tie-break: use the last answer among tied personalities.
+ let winner=winners.length===1?winners[0]:[...answers].reverse().find(a=>winners.includes(a));
+ const f=fairies[winner];show("result");
+ $("symbol").textContent=f.symbol;$("color").textContent=f.color;$("color").style.background=f.hex+"20";$("color").style.color=f.hex;
+ $("rname").textContent=f.name;$("tag").textContent=f.tag;$("description").textContent=f.desc;
+ $("traits").innerHTML=f.traits.map(t=>`<span class="trait">${t}</span>`).join("");
+ $("strength").textContent=f.strength;$("challenge").textContent=f.challenge;$("friendship").textContent=f.friendship;
+ const scoreLine=scores.map((s,i)=>`${fairies[i].name}: ${s}`).join(" · ");
+ $("sharetext").textContent=`${player?player+", ":""}hasilmu adalah ${f.name}! ${scoreLine}${winners.length>1?" (Ada hasil seri; karakter ditentukan dari pilihan terakhir yang termasuk seri.)":""}`;
+ $("copy").onclick=async()=>{const text=`WHICH FAIRY ARE YOU? 🧚🏻‍♀️\n${player?player+": ":""}Aku mendapatkan ${f.name} — ${f.tag}!\n${f.desc}\n\nStrength: ${f.strength}\nIn friendship: ${f.friendship}\n\nSix different personalities, one beautiful friendship. ✨`;try{await navigator.clipboard.writeText(text);$("copy").textContent="Tersalin ✓"}catch(e){$("sharetext").textContent=text}};
+}
+$("again").onclick=()=>{index=0;answers=Array(12).fill(null);$("copy").textContent="Salin hasilku";$("player").value=player;show("intro")};
+</script>
+</body>
+</html>
